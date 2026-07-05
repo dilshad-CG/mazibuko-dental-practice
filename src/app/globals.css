@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand design tokens (kept in sync with tailwind.config.ts) */
+    --brand: #5b2a86;
+    --teal: #f2b705;
+    --ink: #1f2937;
+    --mist: #f9f7fc;
+
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    /* Allow space for the mobile bottom bar */
+  }
+
+  ::selection {
+    background-color: rgba(242, 183, 5, 0.28);
+    color: #3a1a55;
+  }
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Section heading eyebrow */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .heading-xl {
+    @apply font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl;
+  }
+
+  /* Gradient text accent */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-700 via-brand-500 to-teal-500 bg-clip-text text-transparent;
+  }
+
+  /* Frosted card */
+  .card-surface {
+    @apply rounded-3xl border border-slate-100 bg-white shadow-soft;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(91, 42, 134, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 42, 134, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .bg-radial-brand {
+    background-image: radial-gradient(
+      60% 60% at 50% 0%,
+      rgba(242, 183, 5, 0.14) 0%,
+      rgba(91, 42, 134, 0.08) 40%,
+      transparent 75%
+    );
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Custom thin scrollbar for horizontal sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
